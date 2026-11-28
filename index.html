@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>동글 동글 도넛</title>
+<meta name="description" content="매일 아침 직접 반죽해 굽는 수제 도넛 가게, 동글 동글 도넛">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#FFE6EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="logo" href="#home" aria-label="동글 동글 도넛 홈"><span class="o" aria-hidden="true"></span>동글 동글 도넛</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav"></button>
+    <nav class="nav" id="siteNav" aria-label="주요 메뉴">
+      <a href="#menu" data-route="menu">메뉴</a>
+      <a href="#story" data-route="story">우리 이야기</a>
+      <a href="#gallery" data-route="gallery">갤러리·이벤트</a>
+      <a href="#visit" data-route="visit">매장 안내</a>
+      <a class="btn" href="#order" data-route="order">단체·선물 주문</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<div class="view" data-view="home">
+  <section class="hero" aria-labelledby="heroTitle">
+    <canvas id="sprinkleCanvas" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Handmade Donut Shop</span>
+        <h1 id="heroTitle">오늘 하루,<br><span class="wiggle"><span>동</span><span>글</span><span>동</span><span>글</span></span>하게</h1>
+        <p>매일 아침 7시, 직접 반죽해 하나하나 튀기고 글레이즈를 입혀요. 한 입 베어 물면 기분까지 동그래지는 수제 도넛 가게입니다.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#menu">메뉴 보기</a>
+          <a class="btn alt" href="#visit">매장 찾기</a>
+        </div>
+        <div class="hero-meta">
+          <span class="chip"><i></i><span id="openState">오늘 영업 중 · 10:00 – 20:00</span></span>
+          <span class="chip">당일 생산 · 당일 판매</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob"><img src="img/4.png" alt=""></div>
+        <div class="sticker s1"><img src="img/1.png" alt=""></div>
+        <div class="sticker s2"><img src="img/3.png" alt=""></div>
+        <div class="badge-round">매일<br>갓 튀긴<br>도넛</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="bestTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Today's Best</span>
+        <h2 id="bestTitle">오늘 제일 먼저 사라지는 도넛</h2>
+        <p>오후 3시 전에 품절되는 날이 많아요. 꼭 드시고 싶다면 조금 서둘러 주세요.</p>
+      </div>
+      <div class="cards" id="bestCards"></div>
+      <div style="margin-top:32px"><a class="btn alt" href="#menu">전체 메뉴 보기</a></div>
+    </div>
+  </section>
+
+  <section class="band lemon sprinkled" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Why Dongle</span>
+        <h2 id="whyTitle">동글 동글 도넛이 특별한 이유</h2>
+      </div>
+      <div class="why">
+        <div class="why-item">
+          <div class="ico" style="background:var(--pink-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#E2668F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18l-1.5 8a2 2 0 0 1-2 1.6h-11a2 2 0 0 1-2-1.6L3 11z"/><path d="M8 11c0-3 1.8-6 4-6s4 3 4 6"/><path d="M12 5V3"/></svg></div>
+          <h3>매일 아침 직접 반죽</h3>
+          <p>전날 만든 반죽은 쓰지 않아요. 아침 7시에 반죽을 시작해 당일 구운 도넛만 진열합니다.</p>
+        </div>
+        <div class="why-item">
+          <div class="ico" style="background:var(--mint-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#1FA884" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 9c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 13c0-3-2-5-5-5 0 3 2 5 5 5z"/><path d="M12 17c0-2.5 1.7-4 4-4 0 2.3-1.7 4-4 4z"/></svg></div>
+          <h3>좋은 재료만</h3>
+          <p>국산 우유와 신선한 계란, 과일로 낸 천연 색소를 써요. 색은 알록달록, 재료는 담백하게.</p>
+        </div>
+        <div class="why-item">
+          <div class="ico" style="background:var(--sky-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#3B8FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.2"/><path d="M3 20c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5"/><path d="M13.5 20c0-2.3 1.6-4.2 3.5-4.2s3.5 1.9 3.5 4.2"/></svg></div>
+          <h3>온 가족이 함께</h3>
+          <p>아이 입맛에 맞춘 덜 단 키즈 메뉴, 유아 의자와 유모차 자리까지 준비했어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="quizTitle">
+    <div class="wrap quiz">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow">Donut Test</span>
+        <h2 id="quizTitle">오늘 내 기분에 맞는 도넛은?</h2>
+        <p>질문 세 개에 답하면 지금 딱 어울리는 도넛을 골라드려요. 결과 화면을 캡처해서 친구에게 보내보세요.</p>
+      </div>
+      <div class="quiz-box" id="quizBox" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band pink" aria-labelledby="partyTitle">
+    <div class="wrap split">
+      <div class="photo"><img src="img/2.png" alt="초코, 바닐라, 딸기 글레이즈 도넛 세 개를 쌓아 올린 도넛 타워"></div>
+      <div class="copy">
+        <span class="eyebrow">Party &amp; Gift</span>
+        <h2 id="partyTitle">생일파티, 회사 간식, 답례품까지<br>동글동글하게 준비해드려요</h2>
+        <p style="color:var(--ink-soft)">20개부터 단체 주문을 받아요. 원하는 문구를 올린 레터링 도넛이나 케이크 대신 쓰는 도넛 타워도 만들 수 있어요.</p>
+        <ul class="ticks">
+          <li>단체 박스 20개부터</li><li>레터링 도넛</li><li>도넛 타워</li><li>선물 포장</li>
+        </ul>
+        <div><a class="btn" href="#order">단체 주문 문의하기</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band lilac sprinkled" aria-labelledby="reviewTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" style="color:var(--lilac-deep)">Reviews</span>
+        <h2 id="reviewTitle">다녀간 손님들이 남긴 이야기</h2>
+      </div>
+      <div class="reviews">
+        <article class="review"><div class="stars" aria-label="별점 5점">★★★★★</div><p>초코 무지개 도넛은 사진보다 실물이 더 예뻐요. 겉은 바삭하고 속은 폭신해서 앉은 자리에서 두 개 먹었어요.</p><span class="who">20대 · 인스타그램 후기</span></article>
+        <article class="review"><div class="stars" aria-label="별점 5점">★★★★★</div><p>여섯 살 아이가 꾸미기 클래스를 너무 좋아했어요. 유모차 들어가기 편하고 아이 의자가 있어서 좋았습니다.</p><span class="who">가족 손님 · 네이버 리뷰</span></article>
+        <article class="review"><div class="stars" aria-label="별점 5점">★★★★★</div><p>팀 회식 디저트로 40개 주문했는데 레터링까지 완벽했어요. 다들 박스 열자마자 사진부터 찍더라고요.</p><span class="who">30대 · 단체 주문 손님</span></article>
+      </div>
+      <div class="insta" aria-label="인스타그램 사진">
+        <a href="#gallery"><img src="img/1.png" alt="초코 글레이즈 무지개 스프링클 도넛"></a>
+        <a href="#gallery"><img src="img/3.png" alt="핑크 딸기 글레이즈 도넛"></a>
+        <a href="#gallery"><img src="img/4.png" alt="꽃과 함께 놓인 알록달록 모둠 도넛"></a>
+        <a href="#gallery"><img src="img/5.png" alt="시나몬 슈가 도넛"></a>
+        <a href="#gallery"><img src="img/2.png" alt="쌓아 올린 도넛 타워"></a>
+      </div>
+      <div class="hashtag">
+        <span><strong>#동글동글도넛</strong> 태그하고 매장에서 보여주면</span>
+        <span style="font-weight:700">미니 도넛 1개를 드려요</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="visitTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Visit Us</span>
+        <h2 id="visitTitle">동글 동글 도넛 찾아오는 길</h2>
+      </div>
+      <div class="visit">
+        <div class="map" data-map></div>
+        <div class="info">
+          <dl>
+            <dt>주소</dt><dd>서울시 마포구 동글로 12, 1층 (예시 주소)</dd>
+            <dt>영업시간</dt><dd>화–일 10:00 – 20:00 · 매주 월요일 휴무</dd>
+            <dt>전화</dt><dd>02-000-0000</dd>
+          </dl>
+          <div class="pills"><span class="pill">매장 앞 주차 2대</span><span class="pill">유모차 진입 가능</span><span class="pill">유아 의자 있음</span><span class="pill">반려견 동반 테라스</span></div>
+          <div><a class="btn alt" href="#visit">자세한 매장 안내</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MENU ================= -->
+<div class="view" data-view="menu" hidden>
+  <section class="page-hero band pink sprinkled">
+    <div class="wrap">
+      <span class="eyebrow">Menu</span>
+      <h1>오늘의 도넛 진열대</h1>
+      <p>모든 도넛은 당일 아침에 만들어요. 품절된 메뉴는 매장 진열대와 인스타그램 스토리에서 실시간으로 알려드려요.</p>
+    </div>
+  </section>
+  <section class="band" style="padding-top:48px">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="메뉴 카테고리" id="menuTabs"></div>
+      <div class="menu-list" id="menuList" role="tabpanel"></div>
+      <div class="legend">
+        <span><b style="color:var(--pink)">●●●</b> 달달 지수 (●1개 덜 달아요, ●3개 아주 달아요)</span>
+        <span>알레르기: 우유 · 계란 · 밀 · 견과 표시</span>
+      </div>
+    </div>
+  </section>
+  <section class="band lemon">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Sets</span>
+        <h2>여럿이 나눠 먹기 좋은 세트</h2>
+        <p>세트는 진열대에 있는 도넛 중에서 원하는 맛으로 골라 담을 수 있어요.</p>
+      </div>
+      <div class="sets" id="setList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= STORY ================= -->
+<div class="view" data-view="story" hidden>
+  <section class="page-hero band lemon sprinkled">
+    <div class="wrap">
+      <span class="eyebrow">Our Story</span>
+      <h1>동그란 도넛처럼,<br>모난 데 없는 하루를 굽습니다</h1>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap story">
+      <div class="copy">
+        <div class="name-play" aria-hidden="true"><span>동글</span><span>동글</span><span>도넛</span></div>
+        <h2>이름에 담은 마음</h2>
+        <p>'동글 동글'은 도넛의 모양이기도 하고, 도넛을 먹는 사람의 표정이기도 해요. 볼이 동그래지도록 웃는 얼굴이요.</p>
+        <p>처음엔 아이 간식을 직접 만들어 주고 싶어서 도넛을 튀기기 시작했어요. 덜 달게, 더 좋은 재료로, 그런데 보기엔 신나게. 그 마음 그대로 가게를 열었습니다.</p>
+      </div>
+      <div class="split" style="grid-template-columns:1fr"><div class="photo" style="transform:rotate(3deg)"><img src="img/5.png" alt="시나몬 슈가를 듬뿍 묻힌 도넛들"></div></div>
+    </div>
+  </section>
+  <section class="band mint">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" style="color:#147A5E">How we make it</span>
+        <h2>도넛 하나가 진열대에 오르기까지</h2>
+        <p>매일 아침 같은 순서로, 같은 정성으로 만들어요.</p>
+      </div>
+      <ol class="process">
+        <li><span class="time">07:00</span><span class="t">반죽</span><p>국산 우유와 계란으로 그날 쓸 반죽만 만들어요.</p></li>
+        <li><span class="time">07:40</span><span class="t">발효</span><p>따뜻한 곳에서 한 시간 동안 천천히 부풀려요.</p></li>
+        <li><span class="time">08:40</span><span class="t">모양 내기</span><p>동그랗게 찍어 내고 가운데 구멍을 뚫어요.</p></li>
+        <li><span class="time">09:00</span><span class="t">튀기기</span><p>180도 기름에서 앞뒤로 1분씩, 노릇하게.</p></li>
+        <li><span class="time">09:30</span><span class="t">글레이즈·토핑</span><p>한 김 식힌 뒤 글레이즈를 입히고 스프링클을 뿌려요.</p></li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ORDER ================= -->
+<div class="view" data-view="order" hidden>
+  <section class="page-hero band pink sprinkled">
+    <div class="wrap">
+      <span class="eyebrow">Party &amp; Gift Order</span>
+      <h1>특별한 날엔<br>도넛 한 상자</h1>
+      <p>생일파티, 회사 간식, 결혼식 답례품, 어린이집 간식까지. 원하는 맛과 수량, 포장을 말씀해 주시면 맞춰 준비해드려요.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">What we make</span><h2>주문할 수 있는 상품</h2></div>
+      <div class="products">
+        <div class="product"><div class="ico" style="background:var(--pink-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#E2668F" stroke-width="2" stroke-linejoin="round"><path d="M3 8h18v12H3z"/><path d="M3 8l3-4h12l3 4"/><path d="M9 12h6"/></svg></div><h3>단체 박스</h3><p>12구 박스에 원하는 맛을 골라 담아요. 20개부터 주문할 수 있어요.</p><span class="from">개당 2,500원부터</span></div>
+        <div class="product"><div class="ico" style="background:var(--lemon-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#D99A00" stroke-width="2" stroke-linejoin="round"><path d="M4 10h16v10H4z"/><path d="M2 7h20v3H2z"/><path d="M12 7v13"/><path d="M12 7c-2-3-6-3-5 0M12 7c2-3 6-3 5 0"/></svg></div><h3>선물 포장</h3><p>리본과 메시지 카드를 넣은 2구, 4구, 6구 선물 상자예요.</p><span class="from">포장비 1,000원부터</span></div>
+        <div class="product"><div class="ico" style="background:var(--mint-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#1FA884" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M6 6l2 1M17 5l-1 2M19 15l-2-.5"/></svg></div><h3>레터링 도넛</h3><p>도넛 위에 이름, 축하 문구, 회사 로고 이니셜을 초콜릿으로 적어드려요.</p><span class="from">개당 +800원</span></div>
+        <div class="product"><div class="ico" style="background:var(--sky-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#3B8FE0" stroke-width="2" stroke-linejoin="round"><ellipse cx="12" cy="18" rx="8" ry="3"/><ellipse cx="12" cy="12.5" rx="7" ry="2.6"/><ellipse cx="12" cy="7.5" rx="6" ry="2.3"/><path d="M12 2v3"/></svg></div><h3>도넛 타워</h3><p>케이크 대신 도넛을 층층이 쌓아 초를 꽂아요. 생일파티 인기 메뉴예요.</p><span class="from">15단 45,000원부터</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="band sky">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow" style="color:#3B8FE0">How to order</span><h2>주문은 이렇게 진행돼요</h2></div>
+      <ol class="steps">
+        <li><b>문의 남기기</b><p>아래 양식이나 카카오톡 채널로 날짜, 수량, 원하는 맛을 알려주세요.</p></li>
+        <li><b>상담</b><p>영업일 기준 하루 안에 연락드려 맛 구성과 포장, 가격을 정해요.</p></li>
+        <li><b>예약 확정</b><p>예약금 50%를 입금하시면 주문이 확정돼요.</p></li>
+        <li><b>픽업·배송</b><p>약속한 시간에 매장에서 받아 가시거나 퀵으로 받아보세요.</p></li>
+      </ol>
+      <div class="notice"><span>최소 20개부터</span><span>받는 날 3일 전까지 예약</span><span>레터링·타워는 5일 전까지</span></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap form-wrap">
+      <div class="copy">
+        <span class="eyebrow">Inquiry</span>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.5rem);color:var(--choco)">단체·선물 주문 문의</h2>
+        <p>양식을 채우고 '문의 내용 만들기'를 누르면 주문 요약이 만들어져요. 요약을 복사해서 카카오톡 채널 <b>@동글동글도넛</b>으로 보내주세요.</p>
+        <p style="font-size:.9rem">급한 주문은 전화로 문의해 주세요. 02-000-0000</p>
+      </div>
+      <form class="order" id="orderForm" novalidate>
+        <div class="field"><label for="oName">주문하시는 분</label><input id="oName" name="name" autocomplete="name" placeholder="홍길동"><span class="err" data-err="name" hidden>이름을 적어주세요.</span></div>
+        <div class="field"><label for="oPhone">연락처</label><input id="oPhone" name="phone" type="tel" autocomplete="tel" placeholder="010-1234-5678"><span class="err" data-err="phone" hidden>연락받을 번호를 적어주세요.</span></div>
+        <div class="field"><label for="oType">주문 종류</label><select id="oType" name="type"><option>단체 박스</option><option>선물 포장</option><option>레터링 도넛</option><option>도넛 타워</option></select></div>
+        <div class="field"><label for="oQty">수량 (개)</label><input id="oQty" name="qty" type="number" min="20" step="1" value="24"><span class="err" data-err="qty" hidden>단체 주문은 20개부터 가능해요.</span></div>
+        <div class="field"><label for="oDate">받으실 날짜</label><input id="oDate" name="date" type="date"><span class="err" data-err="date" hidden>오늘부터 3일 뒤 날짜부터 고를 수 있어요.</span></div>
+        <div class="field"><label for="oWay">받는 방법</label><select id="oWay" name="way"><option>매장 픽업</option><option>퀵 배송 (배송비 별도)</option></select></div>
+        <div class="field full"><label for="oMsg">원하는 맛, 레터링 문구, 요청 사항</label><textarea id="oMsg" name="msg" placeholder="예) 초코 무지개 12개, 딸기 스프링클 12개 / 레터링: HAPPY BIRTHDAY 지우"></textarea></div>
+        <button class="btn" type="submit">문의 내용 만들기</button>
+        <div class="result-card" id="orderResult" hidden>
+          <b style="font-family:var(--display);font-weight:400;font-size:1.25rem;color:#147A5E">주문 요약이 준비됐어요</b>
+          <pre id="orderText"></pre>
+          <div class="row"><button class="btn lemon" type="button" id="copyOrder">요약 복사하기</button><span class="copied" id="copiedMsg" hidden>복사했어요. 카카오톡 채널에 붙여넣어 보내주세요.</span></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= GALLERY ================= -->
+<div class="view" data-view="gallery" hidden>
+  <section class="page-hero band mint sprinkled">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#147A5E">Gallery &amp; Events</span>
+      <h1>알록달록 도넛 앨범</h1>
+      <p>진열대 위 도넛들, 그리고 지금 매장에서 열리고 있는 이벤트를 모았어요.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="masonry" id="masonry">
+        <figure><img src="img/4.png" alt="꽃과 함께 놓인 알록달록 모둠 도넛"><figcaption>봄맞이 꽃밭 진열대</figcaption></figure>
+        <figure><img src="img/1.png" alt="한 입 베어 문 초코 무지개 도넛"><figcaption>초코 무지개, 한 입 먼저</figcaption></figure>
+        <figure><img src="img/3.png" alt="딸기 스프링클 도넛 클로즈업"><figcaption>딸기 스프링클의 분홍빛</figcaption></figure>
+        <figure><img src="img/2.png" alt="초코 바닐라 딸기 도넛 3단 쌓기"><figcaption>생일파티 도넛 타워 미니 버전</figcaption></figure>
+        <figure><img src="img/5.png" alt="시나몬 슈가 도넛 여러 개"><figcaption>갓 묻힌 시나몬 슈가</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="band lemon">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Now On</span><h2>진행 중인 이벤트</h2></div>
+      <div class="events">
+        <article class="event">
+          <span class="when">상시 진행</span>
+          <h3>동글 스탬프</h3>
+          <p>도넛 한 개를 살 때마다 도장 하나. 10개를 모으면 원하는 도넛 1개를 드려요.</p>
+          <div class="stamp" aria-label="스탬프 10칸 중 6칸 찍힌 예시">
+            <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span class="gift">FREE</span>
+          </div>
+        </article>
+        <article class="event">
+          <span class="when">매주 토요일 11:00 · 14:00</span>
+          <h3>도넛 꾸미기 클래스</h3>
+          <p>글레이즈를 입히고 스프링클을 뿌려 나만의 도넛 4개를 만들어 가요. 5살부터 참여할 수 있어요.</p>
+          <p><b style="color:var(--choco)">1인 15,000원 · 회당 8명</b></p>
+          <div><a class="btn" href="#order" style="font-size:1rem;padding:10px 20px">클래스 예약 문의</a></div>
+        </article>
+        <article class="event">
+          <span class="when">12월 1일 – 12월 25일</span>
+          <h3>겨울 한정 메뉴</h3>
+          <p>하얀 슈가 파우더를 소복이 얹은 '눈송이 도넛'과 진한 핫초코 세트를 겨울에만 만나보세요.</p>
+          <p><b style="color:var(--choco)">눈송이 도넛 + 핫초코 7,900원</b></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= VISIT ================= -->
+<div class="view" data-view="visit" hidden>
+  <section class="page-hero band sky sprinkled">
+    <div class="wrap">
+      <span class="eyebrow" style="color:#3B8FE0">Visit</span>
+      <h1>동글 동글 도넛에<br>놀러 오세요</h1>
+      <p>도넛이 다 팔리면 조금 일찍 문을 닫아요. 늦은 시간에 오신다면 인스타그램 스토리에서 남은 도넛을 먼저 확인해 주세요.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap visit">
+      <div class="map" data-map style="min-height:380px"></div>
+      <div class="info">
+        <h2 style="font-size:1.6rem;color:var(--choco)">매장 정보</h2>
+        <dl>
+          <dt>주소</dt><dd><span class="copy-line"><span id="addr">서울시 마포구 동글로 12, 1층 (예시 주소)</span><button type="button" data-copy="addr">복사</button></span></dd>
+          <dt>전화</dt><dd><span class="copy-line"><span id="tel">02-000-0000</span><button type="button" data-copy="tel">복사</button></span></dd>
+          <dt>지하철</dt><dd>동글역 2번 출구에서 걸어서 4분</dd>
+        </dl>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn alt" href="https://map.naver.com/" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="btn alt" href="https://map.kakao.com/" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+        <h3 style="font-size:1.3rem;color:var(--choco);margin-top:8px">영업시간</h3>
+        <table class="hours" id="hours"></table>
+        <div class="pills"><span class="pill">매장 앞 주차 2대</span><span class="pill">유모차 진입 가능</span><span class="pill">유아 의자 2개</span><span class="pill">좌석 18석</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="band pink">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">FAQ</span><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details><summary>매장에서 먹고 갈 수 있나요?</summary><p>네, 18석이 있어요. 주말 오후에는 자리가 금방 차니 포장도 함께 고려해 주세요.</p></details>
+        <details><summary>도넛 몇 개부터 예약할 수 있나요?</summary><p>단체 주문은 20개부터, 받으시는 날 3일 전까지 예약해 주세요. 레터링 도넛과 도넛 타워는 5일 전까지 예약이 필요해요.</p></details>
+        <details><summary>도넛은 언제까지 맛있게 먹을 수 있나요?</summary><p>만든 날 드시는 게 가장 맛있어요. 다음 날 드실 때는 전자레인지에 10초만 데우면 다시 폭신해져요. 냉장 보관은 빵이 딱딱해지니 피해주세요.</p></details>
+        <details><summary>알레르기가 있어도 먹을 수 있는 도넛이 있나요?</summary><p>모든 도넛에 밀, 우유, 계란이 들어가요. 견과류가 들어간 메뉴는 메뉴판에 따로 표시해 두었어요. 주문 전에 직원에게 꼭 말씀해 주세요.</p></details>
+        <details><summary>아이와 함께 가도 괜찮을까요?</summary><p>그럼요. 유모차가 들어올 수 있는 경사로와 유아 의자가 있고, 덜 단 키즈 세트도 준비되어 있어요.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#home"><span class="o" aria-hidden="true"></span>동글 동글 도넛</a>
+        <p style="margin-top:12px;max-width:26em">매일 아침 직접 반죽해 굽는 수제 도넛 가게. 오늘 하루도 동글동글하게.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="인스타그램">IG</a>
+          <a href="https://pf.kakao.com/" target="_blank" rel="noopener" aria-label="카카오톡 채널">KT</a>
+          <a href="https://map.naver.com/" target="_blank" rel="noopener" aria-label="네이버 플레이스">N</a>
+        </div>
+      </div>
+      <div>
+        <h4>둘러보기</h4>
+        <ul><li><a href="#menu">메뉴</a></li><li><a href="#story">우리 이야기</a></li><li><a href="#order">단체·선물 주문</a></li><li><a href="#gallery">갤러리·이벤트</a></li><li><a href="#visit">매장 안내</a></li></ul>
+      </div>
+      <div>
+        <h4>매장</h4>
+        <ul><li>서울시 마포구 동글로 12, 1층</li><li>화–일 10:00 – 20:00</li><li>월요일 휴무</li><li>02-000-0000</li></ul>
+      </div>
+    </div>
+    <div class="legal"><span>동글 동글 도넛 · 대표 ○○○ · 사업자등록번호 000-00-00000</span><span>© 2026 동글 동글 도넛</span></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
